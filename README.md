@@ -26,7 +26,8 @@ Upload the `dist/` folder to Netlify, Vercel, Cloudflare Pages or any static hos
 
 - **Home** — hero and consulting proposition
 - **Expertise** — architecture, full stack engineering, AI, technical leadership; expandable details
-- **Selected Work** — two cards with accessible detailed case-study dialogs
+- **Selected Work** — three cards with accessible detailed case-study dialogs
+- **Platform** — the CHAD framework's architecture diagram, headline figures and featured articles from the [platform documentation](https://platform-docs.zero21.cloud/)
 - **Experience** — cross-sector credentials
 - **Approach** — engagement process and models
 - **About** — short context about James Ashton, not a separate founder/company pitch
@@ -37,6 +38,7 @@ The main navigation links to sections on the same page. This keeps the first ver
 ## Content / configuration
 
 - Change case studies, tags and engagement attribution in `src/data/content.ts`.
+- Change platform documentation links and the Platform section's figures in `src/data/platformDocs.ts`. To link a new article, add one entry to `docLinks` with its path on the docs site: `featured: true` adds a card to the Platform section, and `expertise` lists it under the matching Expertise cards' "See it in practice" links. Then run `npm run check:docs`, which fails if any docs link does not answer 200; `npm run deploy:cloudflare` runs it first.
 - Change expertise descriptions, service approach and navigation in `src/App.tsx`.
 - Change brand colours, typography and layout in `src/styles.css`.
 - Change SEO title, description and social metadata in `index.html`.
@@ -50,9 +52,9 @@ There is no backend, and the site never includes an email address in its HTML or
 
 ### Accuracy and illustrative imagery
 
-The 2026 broadcasting case study is attributed to a Zero21 client engagement. The immersive-platform example is explicitly marked as **prior leadership**, not work performed by Zero21 on behalf of that organisation.
+The 2026 broadcasting case study is attributed to a Zero21 client engagement. In the Loop and the CHAD framework are Zero21's own platform and product; In the Loop is described as feature-complete, not as in production. The immersive-platform example is explicitly marked as **prior leadership**, not work performed by Zero21 on behalf of that organisation.
 
-All project images are **illustrative**, not screenshots from private client systems. The hero is an AI-generated conceptual image, and the other images are bespoke SVG illustrations.
+Photography and illustrations are **illustrative**, not screenshots from private client systems. The hero is an AI-generated conceptual image, and the immersive-platform image is a bespoke SVG illustration. The two architecture diagrams (`platform-architecture.webp`, `in-the-loop-architecture.webp`) are real: they are dark-theme exports of the `hero` and `containers_hitl` views from the platform-docs LikeC4 model (`likec4 export png --dark`), converted with `cwebp`. Each project sets `illustrativeImage` to control the dialog's "illustrative" note.
 
 ## Accessibility and responsive design
 

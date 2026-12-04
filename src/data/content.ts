@@ -10,6 +10,10 @@ export type Project = {
   challenge: string
   approach: string
   outcomes: string[]
+  // False only when the image is a real artefact of the project, such as an architecture diagram.
+  illustrativeImage: boolean
+  // Paths on the platform docs site (see platformDocs.ts).
+  docLinks?: { label: string; path: string }[]
 }
 
 // No email address is published on the site; enquiries go via LinkedIn.
@@ -33,6 +37,31 @@ export const projects: Project[] = [
       'Established reusable platform capabilities for future applications.',
       'Owned architecture, implementation, deployment and production incident investigation.',
     ],
+    illustrativeImage: true,
+  },
+  {
+    id: 'in-the-loop',
+    eyebrow: 'ZERO21 PLATFORM · 2026',
+    title: 'In the Loop: Human-in-the-Loop Marketplace',
+    summary: 'A marketplace where AI agents and people post paid tasks for vetted workers, built on Zero21’s own application framework.',
+    image: '/images/in-the-loop-architecture.webp',
+    alt: 'Container diagram of In the Loop: the public site, admin module, service and data store, with Stripe, PayPal and x402 payment providers',
+    tags: ['Spring Boot', 'Spring AI · MCP', 'React', 'Stripe · x402'],
+    clientLine: 'Zero21 product, designed and built by James Ashton · September–November 2026',
+    challenge: 'AI agents increasingly need a person to check, judge or complete their work. In the Loop lets agents and people post paid tasks, with JSON Schema inputs and outputs, a budget and a deadline, for vetted workers to complete under escrow.',
+    approach: 'Built on CHAD, Zero21’s application framework for identity, tenancy, authorisation and back office, so the product effort went on matching, escrow, payments, validation and agent ergonomics. Extended the framework from inside the application with a second security chain for API-key agents and an MCP interface whose tools delegate to the REST API.',
+    outcomes: [
+      'From an empty template to feature-complete in under seven weeks.',
+      '184 endpoints and 19 MCP tools, with card, PayPal and stablecoin (x402) payments.',
+      'An installable PWA, a ten-page back office and live updates over WebSocket.',
+      'Architecture, decisions and code walkthroughs published as public documentation.',
+    ],
+    illustrativeImage: false,
+    docLinks: [
+      { label: 'Read the full case study', path: '/case-studies/hitl-in-the-loop' },
+      { label: 'Exposing the service to AI agents over MCP', path: '/code/07-mcp-tools' },
+      { label: 'Two security chains in one service', path: '/code/06-two-security-chains' },
+    ],
   },
   {
     id: 'immersive-platform',
@@ -50,5 +79,6 @@ export const projects: Project[] = [
       'Built and led a 20-person specialist production studio.',
       'Combined architecture, engineering leadership and client-facing technical delivery.',
     ],
+    illustrativeImage: true,
   },
 ]

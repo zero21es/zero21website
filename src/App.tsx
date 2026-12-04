@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   Boxes,
   Building2,
   CheckCircle2,
@@ -16,37 +17,52 @@ import {
   UsersRound,
   Workflow,
   X,
+  type LucideIcon,
 } from 'lucide-react'
 import { linkedInUrl, projects, type Project } from './data/content'
+import {
+  architectureExplorerUrl,
+  docLinksFor,
+  docsBaseUrl,
+  docUrl,
+  featuredDocLinks,
+  platformProofPoints,
+  type ExpertiseId,
+} from './data/platformDocs'
 
 const navigation = [
   { id: 'home', label: 'Home' },
   { id: 'expertise', label: 'Expertise' },
   { id: 'work', label: 'Selected Work' },
+  { id: 'platform', label: 'Platform' },
   { id: 'approach', label: 'Approach' },
   { id: 'contact', label: 'Contact' },
 ]
 
-const expertise = [
+const expertise: { id: ExpertiseId; icon: LucideIcon; title: string; summary: string; detail: string }[] = [
   {
+    id: 'architecture',
     icon: Layers3,
     title: 'Software Architecture',
     summary: 'System design, platform strategy, distributed systems, security, scalability and modernisation.',
     detail: 'Turning complex requirements into robust technical foundations, from reference architectures to production services.',
   },
   {
+    id: 'full-stack',
     icon: Code2,
     title: 'Full Stack Engineering',
     summary: 'Java, Spring Boot, React, TypeScript, integration, infrastructure and production delivery.',
     detail: 'End-to-end engineering across services, rich web applications, deployment pipelines and operational tooling.',
   },
   {
+    id: 'ai',
     icon: Sparkles,
     title: 'AI & Intelligent Systems',
     summary: 'Production AI integration, agentic workflows, automation and deterministic controls.',
     detail: 'Applying modern AI capabilities within maintainable systems, with clear boundaries and human review where appropriate.',
   },
   {
+    id: 'leadership',
     icon: UsersRound,
     title: 'Technical Leadership',
     summary: 'Technology strategy, multidisciplinary teams, mentoring and delivery ownership.',
@@ -153,7 +169,7 @@ function Hero() {
           <div className="hero-footnote"><span className="status-pulse" aria-hidden="true" /> Independent consulting · Spain / International</div>
         </div>
         <div className="hero-float" aria-label="Technical capabilities">
-          <span><Layers3 size={20} /> Platform Engineering</span>
+          <a href="#platform" className="hero-float-link"><Layers3 size={20} /> Platform Engineering <ArrowRight size={15} aria-hidden="true" /></a>
           <span><Network size={20} /> Real-time Systems</span>
           <span><Sparkles size={20} /> AI Integration</span>
           <span><Radio size={20} /> Media &amp; Broadcasting</span>
@@ -175,17 +191,39 @@ function Expertise() {
             <h2 id="expertise-title">Technology capability for complex, real-world systems.</h2>
           </div>
           <div className="expertise-grid">
-            {expertise.map(({ icon: Icon, title, summary, detail }, index) => (
-              <div className={`expertise-item ${expanded === index ? 'is-expanded' : ''}`} key={title}>
-                <Icon className="expertise-icon" size={34} strokeWidth={1.65} aria-hidden="true" />
-                <h3>{title}</h3>
-                <p>{summary}</p>
-                <button type="button" className="text-disclosure" aria-expanded={expanded === index} onClick={() => setExpanded(expanded === index ? null : index)}>
-                  {expanded === index ? 'Less detail' : 'More detail'} <ChevronDown size={14} aria-hidden="true" />
-                </button>
-                {expanded === index && <p className="expertise-detail">{detail}</p>}
-              </div>
-            ))}
+            {expertise.map(({ id, icon: Icon, title, summary, detail }, index) => {
+              const links = docLinksFor(id)
+              return (
+                <div className={`expertise-item ${expanded === index ? 'is-expanded' : ''}`} key={id}>
+                  <Icon className="expertise-icon" size={34} strokeWidth={1.65} aria-hidden="true" />
+                  <h3>{title}</h3>
+                  <p>{summary}</p>
+                  <button type="button" className="text-disclosure" aria-expanded={expanded === index} onClick={() => setExpanded(expanded === index ? null : index)}>
+                    {expanded === index ? 'Less detail' : 'More detail'} <ChevronDown size={14} aria-hidden="true" />
+                  </button>
+                  {expanded === index && (
+                    <>
+                      <p className="expertise-detail">{detail}</p>
+                      {links.length > 0 && (
+                        <div className="expertise-docs">
+                          <span className="expertise-docs-label">See it in practice</span>
+                          <ul>
+                            {links.map((link) => (
+                              <li key={link.path}>
+                                <a href={docUrl(link.path)} target="_blank" rel="noopener noreferrer">
+                                  {link.title} <ArrowUpRight size={13} aria-hidden="true" />
+                                  <ExternalLinkNote />
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              )
+            })}
           </div>
         </div>
       </div>
@@ -224,8 +262,23 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           <ul className="highlights-list">
             {project.outcomes.map((outcome) => <li key={outcome}><CheckCircle2 size={17} aria-hidden="true" />{outcome}</li>)}
           </ul>
+          {project.docLinks && (
+            <>
+              <h3>Read more</h3>
+              <ul className="modal-doc-links">
+                {project.docLinks.map((link) => (
+                  <li key={link.path}>
+                    <a href={docUrl(link.path)} target="_blank" rel="noopener noreferrer">
+                      <BookOpen size={16} aria-hidden="true" />{link.label}<ArrowUpRight size={15} aria-hidden="true" />
+                      <ExternalLinkNote />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           <div className="tag-list modal-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-          <p className="illustration-note">Visualisation is illustrative and not a client product screenshot.</p>
+          {project.illustrativeImage && <p className="illustration-note">Visualisation is illustrative and not a client product screenshot.</p>}
         </div>
       </div>
     </div>
@@ -242,7 +295,7 @@ function Work() {
             <SectionEyebrow>Selected work</SectionEyebrow>
             <h2 id="work-title">Real projects. Serious delivery.</h2>
           </div>
-          <span className="section-context">Consulting engagements &amp; selected career experience</span>
+          <span className="section-context">Consulting engagements, Zero21 platform work &amp; selected career experience</span>
         </div>
         <div className="work-grid">
           {projects.map((project) => (
@@ -257,9 +310,64 @@ function Work() {
             </button>
           ))}
         </div>
-        <div className="work-footnote"><ShieldCheck size={16} aria-hidden="true" /><span>Case studies distinguish current consulting engagements from earlier career roles. Imagery is illustrative.</span></div>
+        <div className="work-footnote"><ShieldCheck size={16} aria-hidden="true" /><span>Case studies distinguish client engagements and Zero21’s own platform work from earlier career roles. Photography and illustrations are illustrative; architecture diagrams are real.</span></div>
       </div>
       {selectedProject && <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />}
+    </section>
+  )
+}
+
+function ExternalLinkNote() {
+  return <span className="sr-only"> (opens in a new tab)</span>
+}
+
+function Platform() {
+  return (
+    <section id="platform" className="section platform-section" aria-labelledby="platform-title">
+      <div className="container">
+        <div className="section-header platform-header">
+          <div>
+            <SectionEyebrow>Platform engineering</SectionEyebrow>
+            <h2 id="platform-title">One framework, many applications.<br />Documented in the open.</h2>
+          </div>
+          <p className="platform-intro">CHAD is Zero21’s own application framework: shared identity, tenancy, authorisation and back office, so every new product starts secure and administrable on day one. Its architecture, decisions and code are published for you to read.</p>
+        </div>
+        <div className="platform-showcase">
+          <a className="platform-diagram" href={architectureExplorerUrl} target="_blank" rel="noopener noreferrer">
+            <img
+              src="/images/platform-architecture.webp"
+              alt="Architecture diagram: Weather, In the Loop and a wider family of applications, all built on the CHAD application framework and used by site members, AI agents and channel administrators."
+              width={2096}
+              height={1216}
+              loading="lazy"
+            />
+            <span className="platform-diagram-caption">Explore the interactive architecture model <ArrowUpRight size={16} aria-hidden="true" /></span>
+            <ExternalLinkNote />
+          </a>
+          <ul className="platform-proof" aria-label="The platform in numbers">
+            {platformProofPoints.map(({ value, label }) => (
+              <li key={label}><strong>{value}</strong><span>{label}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div className="doc-grid">
+          {featuredDocLinks.map((link) => (
+            <a className="doc-card" key={link.path} href={docUrl(link.path)} target="_blank" rel="noopener noreferrer">
+              <span className="doc-kind">{link.kind}</span>
+              <span className="work-title-row"><strong>{link.title}</strong><ArrowUpRight size={18} aria-hidden="true" /></span>
+              <span className="doc-summary">{link.summary}</span>
+              <span className="tag-list">{link.tags.map((tag) => <span key={tag}>{tag}</span>)}</span>
+              <ExternalLinkNote />
+            </a>
+          ))}
+          <a className="doc-card doc-card-more" href={docsBaseUrl} target="_blank" rel="noopener noreferrer">
+            <BookOpen size={30} strokeWidth={1.5} aria-hidden="true" />
+            <strong>Browse all the documentation</strong>
+            <span className="doc-summary">Case studies, architecture, code walkthroughs and decision records.</span>
+            <ExternalLinkNote />
+          </a>
+        </div>
+      </div>
     </section>
   )
 }
@@ -378,6 +486,7 @@ export default function App() {
         <Hero />
         <Expertise />
         <Work />
+        <Platform />
         <Experience />
         <Approach />
         <AboutStrip />

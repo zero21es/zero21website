@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Code2,
+  Globe,
   Layers3,
   Menu,
   Network,
@@ -262,11 +263,19 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           <ul className="highlights-list">
             {project.outcomes.map((outcome) => <li key={outcome}><CheckCircle2 size={17} aria-hidden="true" />{outcome}</li>)}
           </ul>
-          {project.docLinks && (
+          {(project.liveUrl || project.docLinks) && (
             <>
               <h3>Read more</h3>
               <ul className="modal-doc-links">
-                {project.docLinks.map((link) => (
+                {project.liveUrl && (
+                  <li>
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                      <Globe size={16} aria-hidden="true" />Visit the live application<ArrowUpRight size={15} aria-hidden="true" />
+                      <ExternalLinkNote />
+                    </a>
+                  </li>
+                )}
+                {project.docLinks?.map((link) => (
                   <li key={link.path}>
                     <a href={docUrl(link.path)} target="_blank" rel="noopener noreferrer">
                       <BookOpen size={16} aria-hidden="true" />{link.label}<ArrowUpRight size={15} aria-hidden="true" />
@@ -336,9 +345,9 @@ function Platform() {
           <a className="platform-diagram" href={architectureExplorerUrl} target="_blank" rel="noopener noreferrer">
             <img
               src="/images/platform-architecture.webp"
-              alt="Architecture diagram: Weather, In the Loop and a wider family of applications, all built on the CHAD application framework and used by site members, AI agents and channel administrators."
+              alt="Architecture diagram: Relative North, Weather, In the Loop and a wider family of applications, all built on the CHAD application framework and used by site members, AI agents and channel administrators."
               width={2096}
-              height={1216}
+              height={946}
               loading="lazy"
             />
             <span className="platform-diagram-caption">Explore the interactive architecture model <ArrowUpRight size={16} aria-hidden="true" /></span>

@@ -26,7 +26,7 @@ Upload the `dist/` folder to Netlify, Vercel, Cloudflare Pages or any static hos
 
 - **Home** — hero and consulting proposition
 - **Expertise** — architecture, full stack engineering, AI, technical leadership; expandable details
-- **Selected Work** — three cards with accessible detailed case-study dialogs
+- **Selected Work** — four cards with accessible detailed case-study dialogs
 - **Platform** — the CHAD framework's architecture diagram, headline figures and featured articles from the [platform documentation](https://platform-docs.zero21.cloud/)
 - **Experience** — cross-sector credentials
 - **Approach** — engagement process and models
@@ -52,9 +52,9 @@ There is no backend, and the site never includes an email address in its HTML or
 
 ### Accuracy and illustrative imagery
 
-The 2026 broadcasting case study is attributed to a Zero21 client engagement. In the Loop and the CHAD framework are Zero21's own platform and product; In the Loop is described as feature-complete, not as in production. The immersive-platform example is explicitly marked as **prior leadership**, not work performed by Zero21 on behalf of that organisation.
+The 2026 broadcasting case study is attributed to a Zero21 client engagement. Relative North, In the Loop and the CHAD framework are Zero21's own platform and products. Relative North is the flagship and is live at [relativenorth.zero21.cloud](https://relativenorth.zero21.cloud), linked from its dialog through the project's `liveUrl`; In the Loop is described as feature-complete, not as in production. The immersive-platform example is explicitly marked as **prior leadership**, not work performed by Zero21 on behalf of that organisation.
 
-Photography and illustrations are **illustrative**, not screenshots from private client systems. The hero is an AI-generated conceptual image, and the immersive-platform image is a bespoke SVG illustration. The two architecture diagrams (`platform-architecture.webp`, `in-the-loop-architecture.webp`) are real: they are dark-theme exports of the `hero` and `containers_hitl` views from the platform-docs LikeC4 model (`likec4 export png --dark`), converted with `cwebp`. Each project sets `illustrativeImage` to control the dialog's "illustrative" note.
+Photography and illustrations are **illustrative**, not screenshots from private client systems. The hero is an AI-generated conceptual image, and the immersive-platform image is a bespoke SVG illustration. The three architecture diagrams (`platform-architecture.webp`, `relativenorth-architecture.webp`, `in-the-loop-architecture.webp`) are real: they are dark-theme exports of the `hero`, `containers_relativenorth` and `containers_hitl` views from the platform-docs LikeC4 model (`likec4 export png --dark`), converted with `cwebp`. The two container views are cropped to the application's own containers. Each project sets `illustrativeImage` to control the dialog's "illustrative" note.
 
 ## Accessibility and responsive design
 

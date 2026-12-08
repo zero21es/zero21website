@@ -14,6 +14,8 @@ export type Project = {
   illustrativeImage: boolean
   // Paths on the platform docs site (see platformDocs.ts).
   docLinks?: { label: string; path: string }[]
+  // Only for products that are publicly deployed.
+  liveUrl?: string
 }
 
 // No email address is published on the site; enquiries go via LinkedIn.
@@ -38,6 +40,31 @@ export const projects: Project[] = [
       'Owned architecture, implementation, deployment and production incident investigation.',
     ],
     illustrativeImage: true,
+  },
+  {
+    id: 'relativenorth',
+    eyebrow: 'ZERO21 PLATFORM · 2026',
+    title: 'Relative North: Market Compass & Trading Terminal',
+    summary: 'A live market compass that measures an asset against a basket of currencies and gold, with a trading terminal, built on Zero21’s own application framework.',
+    image: '/images/relativenorth-architecture.webp',
+    alt: 'Container diagram of Relative North: the public site and admin module, the market data, Relative North and trading services, a shared stream library and client package, the Kafka event backbone, and the Kraken and Coinbase exchange feeds',
+    tags: ['Spring Boot', 'Kafka Streams', 'React', 'STOMP · WebSocket'],
+    clientLine: 'Zero21 flagship product, designed and built by James Ashton · September–December 2026',
+    challenge: 'Most charts price an asset in US dollars, so a weak dollar looks like a strong asset. Relative North asks whether an asset is really strengthening against a whole basket of currencies (USD, EUR, GBP, JPY, CHF) and gold, and shows the answer as a compass of bearing, breadth and coherence, alongside charts and paper trading on live prices.',
+    approach: 'Built on CHAD as three services, an admin module and a public site, shipped as a dedicated stack with its own identity server. Product effort went on a Kafka Streams analytics pipeline with versioned, replayable algorithms, a dockable trading terminal and a paper trading engine. Public sign-up, account linking and token-secured STOMP channels were built into the framework itself, so every application now inherits them.',
+    outcomes: [
+      'From a generated service to a deployed, three-service product in under twelve weeks.',
+      'Live prices from Kraken and Coinbase, streamed through Kafka into a real-time compass over STOMP.',
+      'A dockable trading terminal with paper trading, risk limits, a kill switch and a nine-page back office.',
+      'Live in production, with its architecture, decisions and code published as public documentation.',
+    ],
+    illustrativeImage: false,
+    docLinks: [
+      { label: 'Read the full case study', path: '/case-studies/relativenorth' },
+      { label: 'Public identity sign-in', path: '/code/09-public-identity-sign-in' },
+      { label: 'A product run as a dedicated stack', path: '/adr/0008-dedicated-product-stack' },
+    ],
+    liveUrl: 'https://relativenorth.zero21.cloud',
   },
   {
     id: 'in-the-loop',

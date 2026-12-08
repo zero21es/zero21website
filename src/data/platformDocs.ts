@@ -26,6 +26,15 @@ export const platformProofPoints = [
 // `featured` puts a card in the Platform section; `expertise` lists the link under those Expertise cards.
 export const docLinks: DocLink[] = [
   {
+    path: '/case-studies/relativenorth',
+    kind: 'Case study',
+    title: 'Relative North: the flagship application',
+    summary: 'Three services, a Kafka Streams analytics pipeline and a trading terminal, shipped as a dedicated stack in under twelve weeks.',
+    tags: ['Kafka Streams', 'STOMP', 'Multi-service'],
+    featured: true,
+    expertise: ['architecture', 'full-stack'],
+  },
+  {
     path: '/case-studies/hitl-in-the-loop',
     kind: 'Case study',
     title: 'In the Loop: a marketplace for AI agents and people',

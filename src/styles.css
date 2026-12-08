@@ -107,7 +107,7 @@ h1 span { color: var(--accent); }
 .section-header { display: flex; justify-content: space-between; align-items: end; gap: 22px; }
 .work-header { margin-bottom: 24px; }
 .section-context { color: #76c9d0; font-size: 12px; padding-bottom: 5px; text-align: right; }
-.work-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.work-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
 .work-card { display: block; min-width: 0; overflow: hidden; padding: 0; text-align: left; color: inherit; border: 1px solid rgba(115,162,182,.28); border-radius: 13px; background: #091b27; transition: transform .22s, border-color .22s, box-shadow .22s; }
 .work-card:hover { transform: translateY(-4px); border-color: rgba(21,224,236,.53); box-shadow: 0 18px 35px rgba(0,0,0,.25); }
 .work-image { display: block; position: relative; height: 207px; overflow: hidden; background: #0b2435; }
